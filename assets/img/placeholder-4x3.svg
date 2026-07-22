@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder image">
+  <rect width="800" height="600" fill="#E3E3E0"/>
+  <rect x="6" y="6" width="788" height="588" fill="none" stroke="#B9B9B4" stroke-width="4" stroke-dasharray="18 12"/>
+  <text x="400" y="285" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="#8A8A85" text-anchor="middle">PLACEHOLDER [4:3]</text>
+  <text x="400" y="335" font-family="Arial, sans-serif" font-size="24" fill="#8A8A85" text-anchor="middle">Replace with a real photo (800 × 600 or larger)</text>
+</svg>

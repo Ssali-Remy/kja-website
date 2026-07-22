@@ -1,0 +1,17 @@
+/*
+Theme Name:  KJA — Kampala Junior Academy
+Theme URI:   https://www.kja.ug
+Author:      Kampala Junior Academy
+Description: Custom, hand-coded WordPress theme for Kampala Junior Academy (kja.ug). Lean, mobile-first, WCAG AA minded, built for Core Web Vitals. All page sections are editable Gutenberg block patterns; forms, events and submissions are built in — no page builder required.
+Version:     1.0.0
+Requires at least: 6.3
+Tested up to: 6.7
+Requires PHP: 7.4
+License:     GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: kja
+Tags:        education, custom-theme, block-patterns
+*/
+
+/* All styles are in assets/css/main.css (enqueued in inc/enqueue.php).
+   This file exists only for the theme header above. */
