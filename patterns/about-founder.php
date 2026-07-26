@@ -5,7 +5,7 @@
  * Categories: kja
  * Description: "About Us" section — founder story with photo, then Vision and Mission yellow cards.
  */
-$ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' );
+$img = function ( $f ) { return esc_url( get_template_directory_uri() . '/assets/img/photos/' . $f ); };
 ?>
 <!-- wp:heading -->
 <h2 class="wp-block-heading">About Us</h2>
@@ -32,7 +32,7 @@ $ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' 
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Mrs Mary Mulumba, founder of Kampala Junior Academy"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'Kampala-Junior-Academy-Old-Campus.jpg' ); ?>" alt="The original Kampala Kindergarten campus, where KJA began"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

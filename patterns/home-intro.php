@@ -5,7 +5,7 @@
  * Categories: kja
  * Description: Homepage opener — school name + tagline, a welcome card with bullet points and two photos.
  */
-$ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' );
+$img = function ( $f ) { return esc_url( get_template_directory_uri() . '/assets/img/photos/' . $f ); };
 ?>
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group">
@@ -48,14 +48,14 @@ $ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' 
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Pupils learning at Kampala Junior Academy"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Girl-Studying.jpg' ); ?>" alt="Pupils learning at Kampala Junior Academy"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="A classroom at Kampala Junior Academy"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Student-Studying.jpg' ); ?>" alt="A classroom at Kampala Junior Academy"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

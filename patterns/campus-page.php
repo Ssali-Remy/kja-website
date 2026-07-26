@@ -5,7 +5,7 @@
  * Categories: kja
  * Description: Full campus page — contact line, photo strip, head teacher welcome, curriculum stages, clubs, facilities, campus culture and fees. Edit the text for each campus.
  */
-$ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' );
+$img = function ( $f ) { return esc_url( get_template_directory_uri() . '/assets/img/photos/' . $f ); };
 ?>
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Kampala Junior Academy, Makindye</h1>
@@ -19,17 +19,17 @@ $ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' 
 <div class="wp-block-columns">
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Campus grounds"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Makindye-Nursery-Pupils.jpg' ); ?>" alt="Campus grounds"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Classroom"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Makindye-Nursery-Pupils-Classroom.jpg' ); ?>" alt="Classroom"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Playground"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Makindye-Nursery-Pupils-Group.jpg' ); ?>" alt="Playground"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 </div>
@@ -139,7 +139,7 @@ $ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' 
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Pupils in a club activity"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Club-Ballet.jpg' ); ?>" alt="Pupils in a club activity"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->
@@ -164,7 +164,7 @@ $ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' 
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="School facilities"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Makindye-Classroom.jpg' ); ?>" alt="School facilities"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

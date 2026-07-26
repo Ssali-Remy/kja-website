@@ -5,14 +5,14 @@
  * Categories: kja
  * Description: Full Apply page — hero photo, the application process, the admissions inquiry form and FAQ accordion.
  */
-$ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' );
+$img = function ( $f ) { return esc_url( get_template_directory_uri() . '/assets/img/photos/' . $f ); };
 ?>
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Apply to Kampala Junior Academy</h1>
 <!-- /wp:heading -->
 
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Pupils at Kampala Junior Academy"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Pupils-Sports-Day.jpg' ); ?>" alt="Pupils at Kampala Junior Academy"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading -->

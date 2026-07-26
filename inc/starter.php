@@ -48,6 +48,10 @@ function kja_starter_screen() {
 		$created = kja_install_starter_content();
 		echo '<div class="notice notice-success"><p>' . esc_html( sprintf( __( 'Done! %d items created. Existing content was left untouched.', 'kja' ), $created ) ) . '</p></div>';
 	}
+	if ( isset( $_POST['kja_refresh_photos'] ) && check_admin_referer( 'kja_starter' ) ) {
+		$updated = kja_starter_refresh_placeholder_pages();
+		echo '<div class="notice notice-success"><p>' . esc_html( sprintf( __( 'Done! %d items refreshed with the current photos. Pages you had already edited were left untouched.', 'kja' ), $updated ) ) . '</p></div>';
+	}
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'KJA Setup', 'kja' ); ?></h1>
@@ -62,6 +66,8 @@ function kja_starter_screen() {
 		<form method="post">
 			<?php wp_nonce_field( 'kja_starter' ); ?>
 			<p><button type="submit" name="kja_install_starter" value="1" class="button button-primary button-hero"><?php esc_html_e( 'Install starter content', 'kja' ); ?></button></p>
+			<p><button type="submit" name="kja_refresh_photos" value="1" class="button"><?php esc_html_e( 'Refresh placeholder pages with the bundled photos', 'kja' ); ?></button><br>
+			<em><?php esc_html_e( 'Only touches pages that still contain a grey placeholder image — anything you have edited stays as it is.', 'kja' ); ?></em></p>
 		</form>
 	</div>
 	<?php
@@ -108,6 +114,80 @@ function kja_pattern_with_h1( $slug, $h1 ) {
 	);
 }
 
+/**
+ * Swap the photos of pattern markup, in slot order (for per-campus /
+ * per-subject pages that share one pattern). Missing entries keep the
+ * pattern's default photo.
+ */
+function kja_pattern_swap_photos( $content, $photos ) {
+	$i = -1;
+	return preg_replace_callback(
+		'#(/assets/img/photos/)([^"\']+)#',
+		function ( $m ) use ( &$i, $photos ) {
+			$i++;
+			return isset( $photos[ $i ] ) ? $m[1] . $photos[ $i ] : $m[0];
+		},
+		$content
+	);
+}
+
+/** Per-campus photo sets for the shared campus-page pattern (5 slots). */
+function kja_campus_photo_sets() {
+	return array(
+		'kitante'       => array( 'KJA-Kitante-Assembly.jpg', 'KJA-Kitante-Nursery-Class.jpg', 'KJA-Kitante-Nursery-Playing.jpg', 'KJA-Kitante-Prefects-Cubs.jpg', 'KJA-Kitante-Sports-Hockey.jpg' ),
+		'najjanankumbi' => array( 'KJA-Najjanankumbi-P7.jpg', 'KJA-Najjanankumbi-Presentation-Girl-Boy.jpg', 'KJA-Najjanankumbi-Swimming.jpg', 'KJA-Najjanankumbi-Pupils-Catering.jpg', 'KJA-Najjanankumbi-Girls-Stage.jpg' ),
+		'bunga'         => array( 'KJA-Bunga-Nursery-Students-Public-Speaking.jpg', 'KJA-Kitante-Nursery-Class.jpg', 'KJA-Kitante-Nursery-Boys-Playing.jpg', 'KJA-Club-Music-Guitar-Boy.jpg', 'KJA-Nursery-Arts-Painting.jpg' ),
+		'makindye'      => array(), // Pattern defaults are already Makindye photos.
+	);
+}
+
+/** Per-subject hero photo for the shared learning-page pattern (1 slot). */
+function kja_learning_photo_sets() {
+	return array(
+		'academics'          => array( 'KJA-Mathematics-P7-Girl-Boy.jpg' ),
+		'arts-culture'       => array( 'KJA-Pupils-Uganda-Cultural-Dance-Girls.jpg' ),
+		'sports'             => array( 'KJA-Sports-Swimming-Girls.jpg' ),
+		'leadership-service' => array( 'KJA-Leadership-Prefects-P7-Girls.jpg' ),
+	);
+}
+
+/**
+ * Import a theme photo into the media library (once) and return the
+ * attachment ID. Used for featured images on the sample posts.
+ */
+function kja_sideload_theme_photo( $file, $title = '' ) {
+	$existing = get_posts( array(
+		'post_type'   => 'attachment',
+		'numberposts' => 1,
+		'fields'      => 'ids',
+		'meta_key'    => '_kja_source_photo',
+		'meta_value'  => $file,
+	) );
+	if ( $existing ) {
+		return (int) $existing[0];
+	}
+	$path = KJA_DIR . '/assets/img/photos/' . $file;
+	if ( ! file_exists( $path ) ) {
+		return 0;
+	}
+	$bits = wp_upload_bits( $file, null, file_get_contents( $path ) );
+	if ( ! empty( $bits['error'] ) ) {
+		return 0;
+	}
+	$attachment_id = wp_insert_attachment( array(
+		'post_mime_type' => 'image/jpeg',
+		'post_title'     => $title ?: preg_replace( '/\.[^.]+$/', '', $file ),
+		'post_status'    => 'inherit',
+	), $bits['file'] );
+	if ( ! $attachment_id || is_wp_error( $attachment_id ) ) {
+		return 0;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $bits['file'] ) );
+	update_post_meta( $attachment_id, '_kja_source_photo', $file );
+	return (int) $attachment_id;
+}
+
 function kja_install_starter_content() {
 	$count = 0;
 	$add   = function ( $result ) use ( &$count ) {
@@ -139,7 +219,7 @@ function kja_install_starter_content() {
 		. '<!-- wp:paragraph --><p>Replace this placeholder with the Director\'s welcome message. Two to four short paragraphs work best — a warm greeting, what makes KJA special, and an invitation to visit a campus.</p><!-- /wp:paragraph -->'
 		. '<!-- wp:paragraph --><p><strong>Andrew Mulumba</strong><br>Managing Director, Kampala Junior Academy</p><!-- /wp:paragraph -->'
 		. '</div><!-- /wp:column --><!-- wp:column --><div class="wp-block-column">'
-		. '<!-- wp:image {"sizeSlug":"large"} --><figure class="wp-block-image size-large"><img src="' . esc_url( KJA_URI . '/assets/img/placeholder-4x3.svg' ) . '" alt="Andrew Mulumba, Managing Director"/></figure><!-- /wp:image -->'
+		. '<!-- wp:image {"sizeSlug":"large"} --><figure class="wp-block-image size-large"><img src="' . esc_url( KJA_URI . '/assets/img/photos/KJA-Managing-Director.jpg' ) . '" alt="Andrew Mulumba, Managing Director"/></figure><!-- /wp:image -->'
 		. '</div><!-- /wp:column --></div><!-- /wp:columns -->';
 	$add( kja_starter_page( 'from-the-director', __( 'From the Director', 'kja' ), $director_content ) );
 
@@ -156,7 +236,9 @@ function kja_install_starter_content() {
 		'bunga'         => 'Kampala Junior Academy, Bunga',
 		'makindye'      => 'Kampala Junior Academy, Makindye',
 	) as $slug => $h1 ) {
-		$add( kja_starter_page( $slug, $h1, kja_pattern_with_h1( 'campus-page', $h1 ), $campus_parent ) );
+		$sets    = kja_campus_photo_sets();
+		$content = kja_pattern_swap_photos( kja_pattern_with_h1( 'campus-page', $h1 ), isset( $sets[ $slug ] ) ? $sets[ $slug ] : array() );
+		$add( kja_starter_page( $slug, $h1, $content, $campus_parent ) );
 	}
 
 	// Learning parent + four areas.
@@ -167,7 +249,9 @@ function kja_install_starter_content() {
 		'sports'             => 'Sports at KJA',
 		'leadership-service' => 'Leadership & Service at KJA',
 	) as $slug => $h1 ) {
-		$add( kja_starter_page( $slug, $h1, kja_pattern_with_h1( 'learning-page', $h1 ), $learning_parent ) );
+		$sets    = kja_learning_photo_sets();
+		$content = kja_pattern_swap_photos( kja_pattern_with_h1( 'learning-page', $h1 ), isset( $sets[ $slug ] ) ? $sets[ $slug ] : array() );
+		$add( kja_starter_page( $slug, $h1, $content, $learning_parent ) );
 	}
 
 	$blog_id = $add( kja_starter_page( 'blog', __( 'Blog', 'kja' ), '' ) );
@@ -196,9 +280,9 @@ function kja_install_starter_content() {
 	// ---- Sample news + events --------------------------------------------------
 	if ( ! get_option( 'kja_starter_done' ) ) {
 		$posts = array(
-			array( 'KJA Celebrates Excellent 2025 PLE Results', 'Our Primary Seven class delivered outstanding Primary Leaving Examination results. Congratulations to our pupils, teachers and parents — replace this placeholder text with the full story.' ),
-			array( 'Primary One and Two School Trip', 'Our youngest primary pupils enjoyed a wonderful educational trip. Replace this placeholder text with the full story and add photos.' ),
-			array( 'Alumni Story: Masembe Ibrahim, Class of 2007', 'From KJA to the wider world — an alumni journey. Replace this placeholder text with the interview.' ),
+			array( 'KJA Celebrates Excellent 2025 PLE Results', 'Our Primary Seven class delivered outstanding Primary Leaving Examination results. Congratulations to our pupils, teachers and parents — replace this placeholder text with the full story.', 'KJA-Kitante-Awards.jpg' ),
+			array( 'Primary One and Two School Trip', 'Our youngest primary pupils enjoyed a wonderful educational trip. Replace this placeholder text with the full story and add photos.', 'KJA-Farm-Field-Trip.jpg' ),
+			array( 'Alumni Story: Masembe Ibrahim, Class of 2007', 'From KJA to the wider world — an alumni journey. Replace this placeholder text with the interview.', 'KJA-Alumni.jpg' ),
 		);
 		foreach ( $posts as $p ) {
 			$pid = wp_insert_post( array(
@@ -208,6 +292,10 @@ function kja_install_starter_content() {
 				'post_content' => '<!-- wp:paragraph --><p>' . $p[1] . '</p><!-- /wp:paragraph -->',
 			) );
 			if ( $pid && ! is_wp_error( $pid ) ) {
+				$thumb = kja_sideload_theme_photo( $p[2], $p[0] );
+				if ( $thumb ) {
+					set_post_thumbnail( $pid, $thumb );
+				}
 				$count++;
 			}
 		}
@@ -238,6 +326,93 @@ function kja_install_starter_content() {
 	flush_rewrite_rules();
 
 	return $count;
+}
+
+/**
+ * Refresh starter pages that still contain placeholder images, rebuilding
+ * their content from the current patterns (which now ship real photos).
+ * Pages the staff already edited (no placeholder image left) are untouched.
+ * Also gives the sample posts featured images if they lack one.
+ *
+ * @return int Number of items updated.
+ */
+function kja_starter_refresh_placeholder_pages() {
+	$updated = 0;
+
+	$fresh = array(
+		'home'                         => implode( "\n\n", array(
+			kja_pattern_content( 'home-intro' ),
+			kja_pattern_content( 'stat-cards' ),
+			kja_pattern_content( 'feature-images' ),
+			kja_pattern_content( 'about-founder' ),
+			kja_pattern_content( 'heritage-timeline' ),
+			kja_pattern_content( 'campus-grid' ),
+			kja_pattern_content( 'leadership-team' ),
+			kja_pattern_content( 'blog-teaser' ),
+		) ),
+		'about-us'                     => '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">About Kampala Junior Academy</h1><!-- /wp:heading -->' . "\n\n"
+			. kja_pattern_content( 'about-founder' ) . "\n\n"
+			. kja_pattern_content( 'heritage-timeline' ) . "\n\n"
+			. kja_pattern_content( 'leadership-team' ),
+		'fees'                         => kja_pattern_content( 'fees-page' ),
+		'apply'                        => kja_pattern_content( 'apply-page' ),
+		'campus'                       => '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Our Campuses</h1><!-- /wp:heading -->' . "\n\n" . kja_pattern_content( 'campus-grid' ),
+		'gallery'                      => kja_pattern_content( 'gallery-page' ),
+		'contact'                      => kja_pattern_content( 'contact-page' ),
+		'alumni/share-your-experience' => kja_pattern_content( 'alumni-form-page' ),
+	);
+	foreach ( kja_campus_photo_sets() as $slug => $photos ) {
+		$page = get_page_by_path( 'campus/' . $slug );
+		if ( $page ) {
+			$fresh[ 'campus/' . $slug ] = kja_pattern_swap_photos( kja_pattern_with_h1( 'campus-page', get_the_title( $page ) ), $photos );
+		}
+	}
+	$fresh['learning'] = kja_pattern_swap_photos( kja_pattern_with_h1( 'learning-page', __( 'Learning at KJA', 'kja' ) ), array( 'KJA-Girl-Studying.jpg' ) );
+	foreach ( kja_learning_photo_sets() as $slug => $photos ) {
+		$page = get_page_by_path( 'learning/' . $slug );
+		if ( $page ) {
+			$fresh[ 'learning/' . $slug ] = kja_pattern_swap_photos( kja_pattern_with_h1( 'learning-page', get_the_title( $page ) ), $photos );
+		}
+	}
+
+	// From the Director keeps its bespoke content; just swap the photo in place.
+	$director = get_page_by_path( 'from-the-director' );
+	if ( $director && false !== strpos( $director->post_content, 'placeholder-4x3.svg' ) ) {
+		wp_update_post( array(
+			'ID'           => $director->ID,
+			'post_content' => str_replace( '/assets/img/placeholder-4x3.svg', '/assets/img/photos/KJA-Managing-Director.jpg', $director->post_content ),
+		) );
+		$updated++;
+	}
+
+	foreach ( $fresh as $path => $content ) {
+		$page = get_page_by_path( $path );
+		if ( ! $page || false === strpos( $page->post_content, 'placeholder-4x3.svg' ) ) {
+			continue;
+		}
+		wp_update_post( array( 'ID' => $page->ID, 'post_content' => $content ) );
+		$updated++;
+	}
+
+	// Featured images for the sample posts.
+	$thumbs = array(
+		'KJA Celebrates Excellent 2025 PLE Results'    => 'KJA-Kitante-Awards.jpg',
+		'Primary One and Two School Trip'              => 'KJA-Farm-Field-Trip.jpg',
+		'Alumni Story: Masembe Ibrahim, Class of 2007' => 'KJA-Alumni.jpg',
+	);
+	foreach ( $thumbs as $title => $file ) {
+		$q    = new WP_Query( array( 'post_type' => 'post', 'title' => $title, 'posts_per_page' => 1, 'no_found_rows' => true ) );
+		$post = $q->posts ? $q->posts[0] : null;
+		if ( $post && ! has_post_thumbnail( $post->ID ) ) {
+			$thumb = kja_sideload_theme_photo( $file, $title );
+			if ( $thumb ) {
+				set_post_thumbnail( $post->ID, $thumb );
+				$updated++;
+			}
+		}
+	}
+
+	return $updated;
 }
 
 /** Build the primary + footer menus and assign locations (if unassigned). */

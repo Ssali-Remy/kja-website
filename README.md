@@ -9,8 +9,8 @@ WCAG AA minded.
 - Google Tag Manager (`GTM-WKTD4RTW`) ships pre-configured and editable.
 
 > **Live demo:** a static snapshot of the installed theme (with starter
-> content and placeholder images) is published from [`/docs`](docs/) via
-> GitHub Pages: https://ssali-remy.github.io/kja-website/
+> content and the real school photos from KJA Digital) is published from
+> [`/docs`](docs/) via GitHub Pages: https://ssali-remy.github.io/kja-website/
 > Forms don't submit on the static demo — they need the real WordPress
 > install. The `docs/` folder is demo-only; exclude it when zipping the
 > theme for WordPress.
@@ -48,11 +48,19 @@ Open **Pages → About Us** (or Home) → click the person's photo, name or role
 in the editor and type over it. To add a person, click an existing person's
 column, click the three-dot menu → **Duplicate**, then edit the copy.
 
-### Swap a placeholder image
-Placeholders are grey boxes labelled "PLACEHOLDER". Click one in the page
-editor → toolbar **Replace** → upload the real photo (match the suggested
-size, e.g. 800×600 for 4:3 slots). Always fill in the **Alt text** field —
-it is required for accessibility and helps Google.
+### Swap or update a photo
+The school photos supplied by KJA Digital ship inside the theme at
+`assets/img/photos/` and are pre-placed on every page by the starter
+content. To change one: click the image in the page editor → toolbar
+**Replace** → upload the new photo (match the current size, e.g. 1024×768
+for 4:3 slots). Always fill in the **Alt text** field — it is required for
+accessibility and helps Google.
+
+If a page still shows a grey "PLACEHOLDER" box (e.g. you installed the
+starter content with an older theme build), go to **Appearance → KJA Setup**
+and click **"Refresh placeholder pages with the bundled photos"** — it only
+touches pages that still contain placeholder images; edited pages are left
+alone.
 
 ### Change where form emails go
 **Appearance → Customize → KJA Site Settings → Forms & Email.** Separate

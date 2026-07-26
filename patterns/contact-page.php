@@ -5,7 +5,7 @@
  * Categories: kja
  * Description: Full Contact page — contact form beside a photo, then a contact card for each campus.
  */
-$ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' );
+$img = function ( $f ) { return esc_url( get_template_directory_uri() . '/assets/img/photos/' . $f ); };
 
 $campuses = array(
 	array( 'Kitante Campus', 'Plot 6A, Yusuf Lule Road, Kampala', '+256 39 2700370' ),
@@ -30,7 +30,7 @@ $campuses = array(
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Kampala Junior Academy reception"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Najjanankumbi-Presentation-Girl-Boy.jpg' ); ?>" alt="Pupils presenting at Kampala Junior Academy"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

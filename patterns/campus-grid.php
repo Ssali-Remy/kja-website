@@ -5,13 +5,13 @@
  * Categories: kja
  * Description: "KJA Campuses" — photo, name, programmes and link for each of the four campuses.
  */
-$ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' );
+$img = function ( $f ) { return esc_url( get_template_directory_uri() . '/assets/img/photos/' . $f ); };
 
 $campuses = array(
-	array( 'Kitante', 'Nursery school · Primary school', '/campus/kitante/' ),
-	array( 'Najjanankumbi', 'Nursery school · Primary school', '/campus/najjanankumbi/' ),
-	array( 'Makindye', 'Daycare · Nursery school', '/campus/makindye/' ),
-	array( 'Bunga', 'Daycare · Nursery school', '/campus/bunga/' ),
+	array( 'Kitante', 'Nursery school · Primary school', '/campus/kitante/', 'KJA-Kitante-Assembly.jpg' ),
+	array( 'Najjanankumbi', 'Nursery school · Primary school', '/campus/najjanankumbi/', 'KJA-Najjanankumbi-P7.jpg' ),
+	array( 'Makindye', 'Daycare · Nursery school', '/campus/makindye/', 'KJA-Makindye-Nursery-Pupils.jpg' ),
+	array( 'Bunga', 'Daycare · Nursery school', '/campus/bunga/', 'KJA-Bunga-Nursery-Students-Public-Speaking.jpg' ),
 );
 ?>
 <!-- wp:heading -->
@@ -21,11 +21,11 @@ $campuses = array(
 <?php foreach ( array_chunk( $campuses, 2 ) as $row ) : ?>
 <!-- wp:columns -->
 <div class="wp-block-columns">
-<?php foreach ( $row as $campus ) : list( $name, $programmes, $url ) = $campus; ?>
+<?php foreach ( $row as $campus ) : list( $name, $programmes, $url, $photo ) = $campus; ?>
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="<?php echo esc_attr( 'KJA ' . $name . ' campus' ); ?>"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( $photo ); ?>" alt="<?php echo esc_attr( 'Pupils at the KJA ' . $name . ' campus' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php echo esc_html( $name ); ?></h3>

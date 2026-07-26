@@ -119,8 +119,8 @@ function kja_enrol_cta_band() {
 				</a>
 			</div>
 			<div class="kja-cta-band__media">
-				<img src="<?php echo esc_url( KJA_URI . '/assets/img/placeholder-4x3.svg' ); ?>" alt="" width="800" height="600" loading="lazy" decoding="async">
-				<img src="<?php echo esc_url( KJA_URI . '/assets/img/placeholder-4x3.svg' ); ?>" alt="" width="800" height="600" loading="lazy" decoding="async">
+				<img src="<?php echo esc_url( KJA_URI . '/assets/img/photos/KJA-Pupils-Sports-Day.jpg' ); ?>" alt="" width="1023" height="768" loading="lazy" decoding="async">
+				<img src="<?php echo esc_url( KJA_URI . '/assets/img/photos/KJA-School-Cultural-Dance.jpg' ); ?>" alt="" width="1024" height="768" loading="lazy" decoding="async">
 			</div>
 		</div>
 	</section>

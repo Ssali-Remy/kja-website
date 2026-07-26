@@ -5,7 +5,7 @@
  * Categories: kja
  * Description: A white card with a short list next to two photos ("A school where children grow through…").
  */
-$ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' );
+$img = function ( $f ) { return esc_url( get_template_directory_uri() . '/assets/img/photos/' . $f ); };
 ?>
 <!-- wp:columns {"verticalAlignment":"top"} -->
 <div class="wp-block-columns are-vertically-aligned-top">
@@ -26,14 +26,14 @@ $ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' 
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Pupils performing on stage"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Pupils-Uganda-Cultural-Dance.jpg' ); ?>" alt="Pupils performing on stage"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Pupils playing sports"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Sports-Race.jpg' ); ?>" alt="Pupils playing sports"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

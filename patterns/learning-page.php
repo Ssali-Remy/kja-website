@@ -5,7 +5,7 @@
  * Categories: kja
  * Description: Generic learning-area page — intro with photo, highlights and detail sections. Reused for Academics, Arts & Culture, Sports, and Leadership & Service.
  */
-$ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' );
+$img = function ( $f ) { return esc_url( get_template_directory_uri() . '/assets/img/photos/' . $f ); };
 ?>
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Academics at KJA</h1>
@@ -26,7 +26,7 @@ $ph = esc_url( get_template_directory_uri() . '/assets/img/placeholder-4x3.svg' 
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"large"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $ph; ?>" alt="Pupils learning"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo $img( 'KJA-Mathematics-P7-Girl-Boy.jpg' ); ?>" alt="Pupils learning"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->
